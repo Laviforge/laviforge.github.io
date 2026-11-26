@@ -1,0 +1,13 @@
+# Bleibt nur auf dem PC, wird nicht hochgeladen
+CLAUDE.md
+design/
+werkzeuge/
+
+# Systemdateien
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor-Einstellungen
+.idea/
+.vscode/
