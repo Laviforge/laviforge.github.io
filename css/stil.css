@@ -189,9 +189,12 @@ h1 {
 .drei h3 { margin: 0; font-size: 22px; font-weight: 600; }
 .drei p { margin: 10px 0 0; color: var(--text-leise); line-height: 1.55; }
 
+/* Kleines, schlichtes Schild (bewusst kein Knopf) */
 .bald {
-  display: inline-block; margin-top: 56px; padding: 15px 30px; border-radius: 999px;
-  border: 1px solid rgba(227, 196, 115, .45); color: var(--gold); font-weight: 600;
+  display: inline-block; margin-top: 56px; padding: 7px 14px; border-radius: 4px;
+  border: 1px solid rgba(227, 196, 115, .28); background: rgba(227, 196, 115, .05);
+  color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; cursor: default;
 }
 
 /* ---------- Produkte ---------- */
@@ -324,7 +327,7 @@ h1 {
   .drei { margin-top: 44px; gap: 30px; }
   .drei h3 { font-size: 20px; }
   .drei p { font-size: 15px; margin-top: 8px; }
-  .bald { display: block; margin-top: 40px; padding: 15px 0; }
+  .bald { margin-top: 40px; }
 
   .produkte .abschnitt { padding-top: 80px; padding-bottom: 80px; }
   .titel-gross { font-size: 34px; }
