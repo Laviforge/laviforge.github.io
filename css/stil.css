@@ -136,6 +136,15 @@ h1 {
   margin: 0 auto; max-width: 900px;
   font-size: clamp(44px, 7vw, 88px); line-height: 1.02; font-weight: 700; letter-spacing: -.03em;
 }
+/* Große Überschrift im Startbereich: Cinzel in Gold (nur hier, nicht auf den Unterseiten) */
+.start h1 {
+  font-family: Cinzel, serif; font-weight: 600; color: var(--gold);
+  letter-spacing: .02em; line-height: 1.12;
+  /* Cinzel ist breiter als Inter: so bleibt "geschmiedet für Spieler" am PC in einer Zeile */
+  font-size: clamp(40px, 6.6vw, 76px); max-width: none;
+}
+/* Die kleine Zeile darüber in Inter, damit nicht zwei Cinzel-Zeilen übereinanderstehen */
+.start .vorzeile { font-family: Inter, system-ui, sans-serif; font-weight: 500; }
 .unterzeile { margin: 28px auto 0; max-width: 620px; font-size: 21px; line-height: 1.5; color: #b9b0a1; }
 .knopf-reihe { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
@@ -299,6 +308,7 @@ h1 {
   .start { padding: 72px 0 80px; }
   .vorzeile { font-size: 11px; letter-spacing: .3em; margin-bottom: 16px; }
   h1 { font-size: 44px; line-height: 1.04; }
+  .start h1 { font-size: 44px; line-height: 1.12; }
   .unterzeile { margin-top: 20px; font-size: 17px; }
   .unterzeile br { display: none; }
   .knopf-reihe { margin-top: 30px; flex-direction: column; gap: 12px; }
