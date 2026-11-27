@@ -138,10 +138,24 @@ h1 {
 }
 /* Große Überschrift im Startbereich: Cinzel in Gold (nur hier, nicht auf den Unterseiten) */
 .start h1 {
-  font-family: Cinzel, serif; font-weight: 600; color: var(--gold);
+  font-family: Cinzel, serif; font-weight: 700; color: var(--gold);  /* Gold = Fallback */
   letter-spacing: .02em; line-height: 1.12;
   /* Cinzel ist breiter als Inter: so bleibt "geschmiedet für Spieler" am PC in einer Zeile */
   font-size: clamp(40px, 6.6vw, 76px); max-width: none;
+}
+/* Poliertes Gold: Verlauf von oben nach unten, für JEDE Zeile neu (box-decoration-break),
+   damit nicht die erste Zeile hell und die zweite dunkel wird. Nur wo der Browser das kann. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .start h1 .goldverlauf {
+    background-image: linear-gradient(180deg, #f6e3a6 0%, #e3c473 38%, #b8913f 68%, #e8c766 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+}
+/* Windows-Kontrastmodus: durchsichtiger Text wäre dort unsichtbar, also normale Schrift */
+@media (forced-colors: active) {
+  .start h1 .goldverlauf { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
 /* Die kleine Zeile darüber in Inter, damit nicht zwei Cinzel-Zeilen übereinanderstehen */
 .start .vorzeile { font-family: Inter, system-ui, sans-serif; font-weight: 500; }
