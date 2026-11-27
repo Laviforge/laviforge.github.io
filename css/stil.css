@@ -380,3 +380,11 @@ h1 {
 
   .seite { padding: 72px var(--rand) 80px; }
 }
+
+/* ---------- Sehr schmale Handys (unter 360 px, z. B. iPhone SE 1. Generation) ----------
+   „GESCHMIEDET“ ist bei 44 px gut 310 px breit und würde an den Rand stoßen. Hier wächst die
+   Überschrift mit der Bildschirmbreite mit (Platz = Breite minus 2 × 24 px Rand).
+   Ab 360 px (z. B. Galaxy S23) bleibt es bei 44 px. */
+@media (max-width: 359px) {
+  .start h1 { font-size: clamp(32px, calc((100vw - 48px) / 7.3), 44px); }
+}
