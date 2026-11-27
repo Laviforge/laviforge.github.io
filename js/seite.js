@@ -1,7 +1,14 @@
 /* Laviforge – kleine Helfer für die Website.
    1. Das ☰-Menü auf dem Handy
    2. Inhalte gleiten beim Scrollen herein (aus bei "Bewegung reduzieren")
-   3. E-Mail-Adresse erst im Browser zusammensetzen (Schutz vor Spam-Bots) */
+   3. E-Mail-Adresse erst im Browser zusammensetzen (Schutz vor Spam-Bots)
+   4. Sprungmarken (#produkte usw.): weich scrollen, Adresse bleibt ohne #anker,
+      beim Neuladen startet die Seite oben */
+
+// Beim Neuladen nicht an die alte Scroll-Position springen, sondern oben starten
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -67,5 +74,62 @@ document.addEventListener("DOMContentLoaded", function () {
     link.href = "mai" + "lto:" + adresse;
     link.textContent = adresse;
     platz.replaceWith(link);
+  });
+
+  /* ---------- 4. Sprungmarken ohne #anker in der Adresse ---------- */
+  function adresseOhneAnker() {
+    if (location.hash) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }
+
+  function hinspringen(id, weich) {
+    var verhalten = weich && !ruhig ? "smooth" : "auto";
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: verhalten });
+      return true;
+    }
+    var ziel = document.getElementById(id);
+    if (!ziel) return false;
+    ziel.scrollIntoView({ behavior: verhalten, block: "start" });  // CSS scroll-padding beachtet die Kopfleiste
+    // Tastatur-Fokus mitnehmen (für Tastatur und Bildschirmleser), ohne erneut zu springen
+    if (!ziel.hasAttribute("tabindex")) ziel.setAttribute("tabindex", "-1");
+    ziel.focus({ preventScroll: true });
+    return true;
+  }
+
+  // Klicks auf Links zu einer Stelle auf DIESER Seite: selbst scrollen, kein #anker in die Adresse
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("a[href]");
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var url = new URL(link.href, location.href);
+    if (!url.hash || url.origin !== location.origin || url.pathname !== location.pathname) return;
+    if (hinspringen(decodeURIComponent(url.hash.slice(1)), true)) {
+      e.preventDefault();
+      adresseOhneAnker();
+    }
+  });
+
+  // Aufruf von außen mit #anker (z. B. laviforge.github.io/#downloads): hinspringen,
+  // danach den Anker aus der Adresse nehmen, damit ein Neuladen wieder oben startet.
+  if (location.hash) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    // Kurz warten, bis der Browser seinen eigenen Sprung zum Anker fertig hat. Würde der Anker
+    // vorher entfernt, springt der Browser sonst zurück nach oben.
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        hinspringen(id, false);
+        setTimeout(adresseOhneAnker, 300);
+      }, 100);
+    });
+  } else {
+    window.scrollTo(0, 0);
+  }
+
+  // Anker später geändert (z. B. #… selbst in die Adresszeile getippt): genauso behandeln
+  window.addEventListener("hashchange", function () {
+    if (!location.hash) return;
+    hinspringen(decodeURIComponent(location.hash.slice(1)), true);
+    adresseOhneAnker();
   });
 });

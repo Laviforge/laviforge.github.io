@@ -51,6 +51,9 @@ body {
 a { color: var(--gold); text-decoration: none; }
 a:hover { color: var(--gold-hell); }
 
+/* Abschnitte, zu denen gesprungen wird (tabindex="-1"), bekommen keinen Fokus-Rahmen */
+[tabindex="-1"]:focus { outline: none; }
+
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
