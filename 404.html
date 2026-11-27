@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#0c0b0a">
 <link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/bilder/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="/css/stil.css?v=6">
+<link rel="stylesheet" href="/css/stil.css?v=7">
+<script src="/js/schmiede.js?v=3" defer></script>
 </head>
 <body>
 <header class="kopf">
@@ -24,7 +25,47 @@
   <p class="vorzeile">FEHLER 404</p>
   <h1>Diese Seite ist nicht in der Schmiede.</h1>
   <p>Vielleicht hat sich ein Tippfehler in die Adresse geschlichen.</p>
-  <p style="margin-top:40px"><a class="knopf knopf-gold" href="/" style="text-decoration:none">Zur Startseite</a></p>
+
+  <!-- Minispiel „Schmiede selbst!“: Nichts wird gespeichert (keine Cookies, kein localStorage). -->
+  <section class="schmiede-spiel" aria-labelledby="spiel-titel">
+    <h2 id="spiel-titel" class="nur-leser">Schmiede selbst!</h2>
+    <button class="amboss-knopf" type="button" aria-label="Auf den Amboss schlagen" aria-describedby="spiel-hinweis">
+      <span class="spiel-glut" aria-hidden="true"></span>
+      <span class="spiel-funken" aria-hidden="true"></span>
+      <svg viewBox="0 -60 420 340" aria-hidden="true" focusable="false"><defs>
+        <linearGradient id="sBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a231a"/><stop offset=".55" stop-color="#17130e"/><stop offset="1" stop-color="#0f0d0a"/></linearGradient>
+        <linearGradient id="sFace" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2c"/><stop offset=".45" stop-color="#f3d98f"/><stop offset=".7" stop-color="#d1a552"/><stop offset="1" stop-color="#7a5c24"/></linearGradient>
+        <linearGradient id="sEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58e"/><stop offset="1" stop-color="#7a5c24"/></linearGradient>
+        <linearGradient id="sHot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#fff1c4"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient>
+        <radialGradient id="sHeat"><stop offset="0" stop-color="#ff9a36" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a36" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2017"/><stop offset="1" stop-color="#15100b"/></linearGradient>
+      </defs>
+        <ellipse cx="210" cy="262" rx="150" ry="10" fill="#000" opacity=".55"/>
+        <rect x="118" y="196" width="184" height="62" rx="6" fill="url(#sWood)" stroke="#5c4a24" stroke-width="1.5"/>
+        <path d="M132 214h156M132 230h156M132 246h156" stroke="#3a2c1c" stroke-width="1"/>
+        <path d="M30 92Q70 82 104 78L318 78Q334 78 338 88L340 98Q338 104 326 104L290 106Q268 108 258 122L246 150Q240 166 254 172L282 180Q290 182 290 190L290 198H130L130 190Q130 182 138 180L166 172Q180 166 174 150L162 122Q152 108 130 106Q76 104 30 92Z" fill="url(#sBody)" stroke="url(#sEdge)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M104 78L318 78Q334 78 338 88L104 88Q70 88 40 90Q70 82 104 78Z" fill="url(#sFace)"/>
+        <path d="M210 120l6 8-6 8-6-8z" fill="none" stroke="#c9a24b" stroke-width="1.2"/>
+        <ellipse class="spiel-hitze" cx="214" cy="72" rx="80" ry="26" fill="url(#sHeat)"/>
+        <rect x="172" y="66" width="86" height="10" rx="5" fill="url(#sHot)"/>
+        <rect class="spiel-weissglut" x="172" y="66" width="86" height="10" rx="5" fill="#fff6d6" opacity="0"/>
+        <rect x="176" y="68" width="78" height="3" rx="1.5" fill="#fff8e0" opacity=".7"/>
+        <!-- Hammer, gezeichnet in Schlag-Stellung; in Ruhe per CSS um den Griff hochgedreht -->
+        <g class="spiel-hammer">
+          <path d="M360 58L234 53" stroke="#5c4424" stroke-width="7" stroke-linecap="round"/>
+          <rect x="213" y="30" width="20" height="34" rx="3" fill="url(#sBody)" stroke="url(#sEdge)" stroke-width="2"/>
+        </g>
+      </svg>
+    </button>
+    <p id="spiel-hinweis" class="spiel-hinweis">Wenn du schon mal hier bist: Schlag zu!</p>
+    <div class="spiel-leiste">
+      <p class="spiel-stand"><span>Schläge: <strong class="spiel-zahl">0</strong></span><span class="spiel-rang"></span></p>
+      <button class="spiel-ton" type="button" aria-pressed="true">Ton: an</button>
+    </div>
+    <p class="nur-leser" aria-live="polite" id="spiel-ansage"></p>
+  </section>
+
+  <p style="margin-top:44px"><a class="knopf knopf-gold" href="/" style="text-decoration:none">Zur Startseite</a></p>
 </main>
 </body>
 </html>
