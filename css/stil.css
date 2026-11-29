@@ -162,8 +162,7 @@ h1 {
 }
 /* Die kleine Zeile darüber in Inter, damit nicht zwei Cinzel-Zeilen übereinanderstehen */
 .start .vorzeile { font-family: Inter, system-ui, sans-serif; font-weight: 500; }
-.unterzeile { margin: 28px auto 0; max-width: 620px; font-size: 21px; line-height: 1.5; color: #b9b0a1; }
-.knopf-reihe { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.knopf-reihe { margin-top: 52px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 .amboss-buehne {
   position: relative;
@@ -326,12 +325,10 @@ h1 {
   .vorzeile { font-size: 11px; letter-spacing: .3em; margin-bottom: 16px; }
   h1 { font-size: 44px; line-height: 1.04; }
   .start h1 { font-size: 44px; line-height: 1.12; }
-  .unterzeile { margin-top: 20px; font-size: 17px; }
-  .unterzeile br { display: none; }
   .knopf-reihe { margin-top: 30px; flex-direction: column; gap: 12px; }
   .knopf-reihe .knopf { padding: 15px 0; }
 
-  /* Handy: Amboss direkt unter den Untertitel, über die Knöpfe, und kleiner */
+  /* Handy: Amboss direkt unter die Überschrift, über die Knöpfe, und kleiner */
   .start .huelle { display: flex; flex-direction: column; }
   .start { padding-top: 44px; }
   .start .amboss-buehne { order: 1; width: 190px; margin: 20px auto 0; }
