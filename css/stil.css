@@ -223,9 +223,9 @@ h1 {
   text-transform: uppercase; cursor: default;
 }
 
-/* ---------- Produkte ---------- */
-.produkte { background: var(--schwarz-2); border-top: 1px solid rgba(227, 196, 115, .08); border-bottom: 1px solid rgba(227, 196, 115, .08); }
-.produkte .abschnitt { padding-top: 130px; padding-bottom: 130px; }
+/* ---------- Projekte ---------- */
+.projekte { background: var(--schwarz-2); border-top: 1px solid rgba(227, 196, 115, .08); border-bottom: 1px solid rgba(227, 196, 115, .08); }
+.projekte .abschnitt { padding-top: 130px; padding-bottom: 130px; }
 .titel-gross { margin: 0; text-align: center; font-size: clamp(36px, 5vw, 60px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
 .karten { margin: 64px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .karte { padding: 40px; border-radius: 24px; background: var(--karte); border: 1px solid rgba(227, 196, 115, .14); }
@@ -356,7 +356,7 @@ h1 {
   .drei p { font-size: 15px; margin-top: 8px; }
   .bald { margin-top: 40px; }
 
-  .produkte .abschnitt { padding-top: 80px; padding-bottom: 80px; }
+  .projekte .abschnitt { padding-top: 80px; padding-bottom: 80px; }
   .titel-gross { font-size: 34px; }
   .karten { margin-top: 36px; grid-template-columns: 1fr; gap: 16px; }
   .karte { padding: 26px; border-radius: 20px; }

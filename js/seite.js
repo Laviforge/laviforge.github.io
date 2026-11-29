@@ -2,7 +2,7 @@
    1. Das ☰-Menü auf dem Handy
    2. Inhalte gleiten beim Scrollen herein (aus bei "Bewegung reduzieren")
    3. E-Mail-Adresse erst im Browser zusammensetzen (Schutz vor Spam-Bots)
-   4. Sprungmarken (#produkte usw.): weich scrollen, Adresse bleibt ohne #anker,
+   4. Sprungmarken (#projekte usw.): weich scrollen, Adresse bleibt ohne #anker,
       beim Neuladen startet die Seite oben */
 
 // Beim Neuladen nicht an die alte Scroll-Position springen, sondern oben starten
